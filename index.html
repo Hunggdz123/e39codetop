@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -76,6 +76,18 @@
       .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
       .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
       .status-dot { width: 8px; height: 8px; background: #5dde91; border-radius: 50%; box-shadow: 0 0 12px #5dde91; }
+      .expand-all-button {
+        padding: 8px 12px;
+        color: #dce5eb;
+        background: rgba(82, 183, 220, .12);
+        border: 1px solid rgba(82, 183, 220, .42);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .18s ease;
+      }
+      .expand-all-button:hover { color: #071017; background: var(--accent); border-color: var(--accent); }
 
       .content { max-width: 1180px; margin: auto; }
       .toolbar {
@@ -373,7 +385,10 @@
             <p class="subtitle">Trang chính · Chọn sảnh để tiếp tục</p>
           </div>
         </div>
-        <div class="status"><span class="status-dot"></span>Đang hoạt động</div>
+        <div class="status">
+          <span class="status-dot"></span>Đang hoạt động
+          <button class="expand-all-button" id="expandAll" type="button">Mở tất cả cổng</button>
+        </div>
       </header>
 
       <section class="content">
@@ -382,12 +397,21 @@
           <input class="search" id="search" type="search" placeholder="Tìm tên cổng..." aria-label="Tìm tên cổng" />
         </div>
         <section class="port-group below-group">
-          <div class="grid" id="internationalGrid">
-            <button class="port" type="button" data-port="TRANG QUỐC TẾ"><span class="port-code">TRANG QUỐC TẾ</span></button>
+          <div class="grid" id="okvipGrid">
+            <button class="port" type="button" data-port="OKVIP"><span class="port-code">OKVIP</span></button>
           </div>
-          <section class="child-section" id="internationalSection" hidden>
-            <h3 class="child-title">Các cổng thuộc TRANG QUỐC TẾ</h3>
-            <div class="child-grid" id="internationalChildGrid"></div>
+          <section class="child-section" id="okvipSection" hidden>
+            <h3 class="child-title">Các trang nhỏ thuộc OKVIP</h3>
+            <div class="child-grid" id="okvipChildGrid"></div>
+          </section>
+        </section>
+        <section class="port-group below-group">
+          <div class="grid" id="abcvipGrid">
+            <button class="port" type="button" data-port="ABCVIP"><span class="port-code">ABCVIP</span></button>
+          </div>
+          <section class="child-section" id="abcvipSection" hidden>
+            <h3 class="child-title">Các trang nhỏ thuộc ABCVIP · Châu Á</h3>
+            <div class="child-grid" id="abcvipChildGrid"></div>
           </section>
         </section>
         <section class="port-group below-group">
@@ -398,20 +422,14 @@
             <h3 class="child-title">Các cổng thuộc SÀN CAM</h3>
             <div class="child-grid" id="sanCamChildGrid"></div>
           </section>
-        </section><section class="port-group">
-          <div class="grid" id="portGrid"></div>
-          <section class="child-section" id="childSection" hidden>
-            <h3 class="child-title">Các trang nhỏ thuộc NOHU</h3>
-            <div class="child-grid" id="childGrid"></div>
-          </section>
         </section>
         <section class="port-group below-group">
-          <div class="grid" id="okvipGrid">
-            <button class="port" type="button" data-port="OKVIP"><span class="port-code">OKVIP</span></button>
+          <div class="grid below-grid" id="san3dGrid">
+            <button class="port" type="button" data-port="SÀN 3D"><span class="port-code">SÀN 3D</span></button>
           </div>
-          <section class="child-section" id="okvipSection" hidden>
-            <h3 class="child-title">Các trang nhỏ thuộc OKVIP</h3>
-            <div class="child-grid" id="okvipChildGrid"></div>
+          <section class="child-section" id="san3dSection" hidden>
+            <h3 class="child-title">Các cổng thuộc SÀN 3D</h3>
+            <div class="child-grid" id="san3dChildGrid"></div>
           </section>
         </section>
         <section class="port-group below-group">
@@ -433,12 +451,12 @@
           </section>
         </section>
         <section class="port-group below-group">
-          <div class="grid" id="abcvipGrid">
-            <button class="port" type="button" data-port="ABCVIP"><span class="port-code">ABCVIP</span></button>
+          <div class="grid" id="bl555Grid">
+            <button class="port" type="button" data-port="BL555"><span class="port-code">BL555</span></button>
           </div>
-          <section class="child-section" id="abcvipSection" hidden>
-            <h3 class="child-title">Các trang nhỏ thuộc ABCVIP · Châu Á</h3>
-            <div class="child-grid" id="abcvipChildGrid"></div>
+          <section class="child-section" id="bl555Section" hidden>
+            <h3 class="child-title">Các trang nhỏ thuộc BL555 · Campuchia</h3>
+            <div class="child-grid" id="bl555ChildGrid"></div>
           </section>
         </section>
         <section class="port-group below-group">
@@ -451,12 +469,19 @@
           </section>
         </section>
         <section class="port-group below-group">
-          <div class="grid" id="bl555Grid">
-            <button class="port" type="button" data-port="BL555"><span class="port-code">BL555</span></button>
+          <div class="grid" id="portGrid"></div>
+          <section class="child-section" id="childSection" hidden>
+            <h3 class="child-title">Các trang nhỏ thuộc NOHU</h3>
+            <div class="child-grid" id="childGrid"></div>
+          </section>
+        </section>
+        <section class="port-group below-group">
+          <div class="grid" id="internationalGrid">
+            <button class="port" type="button" data-port="TRANG QUỐC TẾ"><span class="port-code">TRANG QUỐC TẾ</span></button>
           </div>
-          <section class="child-section" id="bl555Section" hidden>
-            <h3 class="child-title">Các trang nhỏ thuộc BL555 · Campuchia</h3>
-            <div class="child-grid" id="bl555ChildGrid"></div>
+          <section class="child-section" id="internationalSection" hidden>
+            <h3 class="child-title">Các cổng thuộc TRANG QUỐC TẾ</h3>
+            <div class="child-grid" id="internationalChildGrid"></div>
           </section>
         </section>
         <section class="port-group below-group">
@@ -466,15 +491,6 @@
           <section class="child-section" id="kjcSection" hidden>
             <h3 class="child-title">Các cổng thuộc KJC</h3>
             <div class="child-grid" id="kjcGrid"></div>
-          </section>
-        </section>
-        <section class="port-group below-group">
-          <div class="grid below-grid" id="san3dGrid">
-            <button class="port" type="button" data-port="SÀN 3D"><span class="port-code">SÀN 3D</span></button>
-          </div>
-          <section class="child-section" id="san3dSection" hidden>
-            <h3 class="child-title">Các cổng thuộc SÀN 3D</h3>
-            <div class="child-grid" id="san3dChildGrid"></div>
           </section>
         </section>
       </section>
@@ -494,6 +510,7 @@
       const loginForm = document.querySelector('#loginForm');
       const loginError = document.querySelector('#loginError');
       const app = document.querySelector('.app');
+      const expandAll = document.querySelector('#expandAll');
 
       loginForm.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -583,10 +600,49 @@
       const childGroups = [
         { section: childSection, grid: childGrid, parent: grid, parentPort: 'NOHU', ports: childPorts },
         { section: kjcSection, grid: kjcGrid, parent: secondaryGrid, parentPort: 'KJC', ports: kjcPorts },
-        { section: san3dSection, grid: san3dChildGrid, parent: san3dGrid, parentPort: 'SÃ€N 3D', ports: san3dPorts },
-        { section: sanCamSection, grid: sanCamChildGrid, parent: sanCamGrid, parentPort: 'SÃ€N CAM', ports: sanCamPorts }
+        { section: san3dSection, grid: san3dChildGrid, parent: san3dGrid, parentPort: 'SÀN 3D', ports: san3dPorts },
+        { section: sanCamSection, grid: sanCamChildGrid, parent: sanCamGrid, parentPort: 'SÀN CAM', ports: sanCamPorts }
       ];
       let toastTimer;
+
+      function expandSection(section, childGrid, parentGrid, children) {
+        section.hidden = false;
+        parentGrid.querySelector('.port')?.classList.add('active');
+        childGrid.innerHTML = children
+          .map((port) => `<button class="port" type="button" data-port="${port}"><span class="port-code">${port}</span></button>`)
+          .join('');
+      }
+
+      expandAll.addEventListener('click', () => {
+        const sections = [
+          [internationalSection, internationalGrid], [sanCamSection, sanCamGrid],
+          [childSection, grid], [okvipSection, okvipGrid], [vip22Section, vip22Grid],
+          [ao88Section, ao88Grid], [abcvipSection, abcvipGrid], [ffokSection, ffokGrid],
+          [bl555Section, bl555Grid], [kjcSection, secondaryGrid], [san3dSection, san3dGrid]
+        ];
+        const allExpanded = sections.every(([section]) => !section.hidden);
+        if (allExpanded) {
+          sections.forEach(([section, parentGrid]) => {
+            section.hidden = true;
+            parentGrid.querySelector('.port')?.classList.remove('active');
+          });
+          expandAll.textContent = 'Mở tất cả cổng';
+          return;
+        }
+        render();
+        expandSection(internationalSection, internationalChildGrid, internationalGrid, internationalPorts);
+        expandSection(sanCamSection, sanCamChildGrid, sanCamGrid, sanCamPorts);
+        expandSection(childSection, childGrid, grid, childPorts);
+        expandSection(okvipSection, okvipChildGrid, okvipGrid, okvipPorts);
+        expandSection(vip22Section, vip22ChildGrid, vip22Grid, vip22Ports);
+        expandSection(ao88Section, ao88ChildGrid, ao88Grid, ao88Ports);
+        expandSection(abcvipSection, abcvipChildGrid, abcvipGrid, abcvipPorts);
+        expandSection(ffokSection, ffokChildGrid, ffokGrid, ffokPorts);
+        expandSection(bl555Section, bl555ChildGrid, bl555Grid, bl555Ports);
+        expandSection(kjcSection, kjcGrid, secondaryGrid, kjcPorts);
+        expandSection(san3dSection, san3dChildGrid, san3dGrid, san3dPorts);
+        expandAll.textContent = 'Đóng tất cả cổng';
+      });
 
       function render(filter = '') {
         const query = filter.trim().toLowerCase();
@@ -877,18 +933,6 @@
         if (!port) return;
         const group = childGroups.find((item) => item.parent === grid && item.parentPort === port.dataset.port);
         if (group) {
-          okvipSection.hidden = true;
-          okvipGrid.querySelector('.port').classList.remove('active');
-          vip22Section.hidden = true;
-          vip22Grid.querySelector('.port').classList.remove('active');
-          ao88Section.hidden = true;
-          ao88Grid.querySelector('.port').classList.remove('active');
-          abcvipSection.hidden = true;
-          abcvipGrid.querySelector('.port').classList.remove('active');
-          ffokSection.hidden = true;
-          ffokGrid.querySelector('.port').classList.remove('active');
-          bl555Section.hidden = true;
-          bl555Grid.querySelector('.port').classList.remove('active');
           const isOpen = !group.section.hidden;
           childGroups.filter((item) => item.parent === grid).forEach((item) => {
             item.section.hidden = true;
@@ -902,7 +946,7 @@
           }
           return;
         }
-        document.querySelectorAll('.port.active').forEach((item) => item.classList.remove('active'));
+        grid.querySelectorAll('.port.active').forEach((item) => item.classList.remove('active'));
         port.classList.add('active');
         toast.textContent = `Đã chọn cổng ${port.dataset.port}`;
         toast.classList.add('show');
@@ -913,9 +957,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !okvipSection.hidden;
-        childSection.hidden = true;
-        vip22Section.hidden = true;
-        vip22Grid.querySelector('.port').classList.remove('active');
         okvipSection.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -937,13 +978,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !vip22Section.hidden;
-        childSection.hidden = true;
-        okvipSection.hidden = true;
-        okvipGrid.querySelector('.port').classList.remove('active');
-        ao88Section.hidden = true;
-        ao88Grid.querySelector('.port').classList.remove('active');
-        abcvipSection.hidden = true;
-        abcvipGrid.querySelector('.port').classList.remove('active');
         vip22Section.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -965,13 +999,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !ao88Section.hidden;
-        childSection.hidden = true;
-        okvipSection.hidden = true;
-        vip22Section.hidden = true;
-        okvipGrid.querySelector('.port').classList.remove('active');
-        vip22Grid.querySelector('.port').classList.remove('active');
-        abcvipSection.hidden = true;
-        abcvipGrid.querySelector('.port').classList.remove('active');
         ao88Section.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -993,13 +1020,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !abcvipSection.hidden;
-        childSection.hidden = true;
-        okvipSection.hidden = true;
-        vip22Section.hidden = true;
-        ao88Section.hidden = true;
-        okvipGrid.querySelector('.port').classList.remove('active');
-        vip22Grid.querySelector('.port').classList.remove('active');
-        ao88Grid.querySelector('.port').classList.remove('active');
         abcvipSection.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -1021,15 +1041,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !ffokSection.hidden;
-        childSection.hidden = true;
-        okvipSection.hidden = true;
-        vip22Section.hidden = true;
-        ao88Section.hidden = true;
-        abcvipSection.hidden = true;
-        okvipGrid.querySelector('.port').classList.remove('active');
-        vip22Grid.querySelector('.port').classList.remove('active');
-        ao88Grid.querySelector('.port').classList.remove('active');
-        abcvipGrid.querySelector('.port').classList.remove('active');
         ffokSection.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -1051,17 +1062,6 @@
         const port = event.target.closest('.port');
         if (!port) return;
         const isOpen = !bl555Section.hidden;
-        childSection.hidden = true;
-        okvipSection.hidden = true;
-        vip22Section.hidden = true;
-        ao88Section.hidden = true;
-        abcvipSection.hidden = true;
-        ffokSection.hidden = true;
-        okvipGrid.querySelector('.port').classList.remove('active');
-        vip22Grid.querySelector('.port').classList.remove('active');
-        ao88Grid.querySelector('.port').classList.remove('active');
-        abcvipGrid.querySelector('.port').classList.remove('active');
-        ffokGrid.querySelector('.port').classList.remove('active');
         bl555Section.hidden = isOpen;
         port.classList.toggle('active', !isOpen);
         if (!isOpen) {
@@ -1082,7 +1082,7 @@
       childGrid.addEventListener('click', (event) => {
         const port = event.target.closest('.port');
         if (!port) return;
-        document.querySelectorAll('.child-grid .port.active').forEach((item) => item.classList.remove('active'));
+        childGrid.querySelectorAll('.port.active').forEach((item) => item.classList.remove('active'));
         port.classList.add('active');
         showPortDetails(port, childSection);
         toast.textContent = `Đã chọn cổng ${port.dataset.port}`;
@@ -1157,8 +1157,3 @@
     </script>
   </body>
 </html>
-
-
-
-
-
