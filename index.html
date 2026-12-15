@@ -517,7 +517,11 @@
         const formData = new FormData(loginForm);
         const username = formData.get('username');
         const password = formData.get('password');
-        if (username === 'kinghd' && password === 'deptraivcl') {
+        const validCredentials = (
+          (username === 'kinghd' && password === 'deptraivcl')
+          || (username === 'hope7l' && password === 'e39hope')
+        );
+        if (validCredentials) {
           loginScreen.hidden = true;
           app.classList.add('is-authenticated');
           return;
